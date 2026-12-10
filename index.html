@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#635bff" />
+  <title>CampusEvent — Temukan acara kampusmu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#"><span class="brand-mark"><span></span><span></span><span></span></span>Campus<span>Event</span></a>
+      <div class="side-label">MENU</div>
+      <button class="nav-item active" data-view="discover"><span class="nav-icon">⌂</span> Jelajahi Event</button>
+      <button class="nav-item" data-view="my-events"><span class="nav-icon">▣</span> Event Saya <span class="nav-count" id="sideCount">0</span></button>
+      <button class="nav-item" data-view="manage"><span class="nav-icon">＋</span> Kelola Event</button>
+      <div class="sidebar-bottom">
+        <div class="campus-card"><div class="campus-emoji">🎓</div><strong>Campus community</strong><p>Temukan pengalaman baru di kampusmu.</p></div>
+        <div class="profile"><div class="avatar">M</div><div><strong>Mahasiswa</strong><small>Student account</small></div><span class="dots">•••</span></div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="mobile-brand">Campus<span>Event</span></div>
+        <div class="breadcrumb">Workspace <span>/</span> <b id="breadcrumbTitle">Jelajahi Event</b></div>
+        <div class="top-actions"><span class="status-dot"></span><span class="campus-name">BINUS @Medan</span><div class="avatar small">M</div></div>
+      </header>
+
+      <section class="content" id="discoverView">
+        <div class="hero">
+          <div class="hero-copy">
+            <div class="eyebrow"><span>✦</span> CAMPUS LIFE, CONNECTED</div>
+            <h1>Make your campus<br><em>moments matter.</em></h1>
+            <p>Temukan seminar, workshop, kompetisi, dan kegiatan seru di kampus. Daftar dalam beberapa klik.</p>
+            <button class="hero-button" id="exploreBtn">Jelajahi event <span>↗</span></button>
+          </div>
+          <div class="hero-art">
+            <div class="orb orb-one"></div><div class="orb orb-two"></div>
+            <div class="floating-card card-date"><span class="mini-calendar">▦</span><div><b>Event minggu ini</b><small>Isi waktumu dengan hal baru</small></div></div>
+            <div class="floating-card card-ticket"><div class="ticket-icon">✦</div><div><b>Grow your skills</b><small>Learn · Connect · Create</small></div></div>
+            <div class="hero-sticker">YOUR<br> NEXT<br><strong>CHAPTER</strong></div>
+            <div class="hero-spark">✳</div>
+          </div>
+        </div>
+
+        <div class="section-heading">
+          <div><div class="eyebrow muted">DISCOVER</div><h2>Event pilihan untukmu</h2><p>Aktivitas kampus yang bisa jadi pengalaman berharga.</p></div>
+          <button class="text-button" id="viewAllBtn">Lihat semua <span>→</span></button>
+        </div>
+
+        <div class="toolbar">
+          <div class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Cari event, topik, atau penyelenggara..." /></div>
+          <div class="filter-tabs" id="filterTabs">
+            <button class="filter active" data-category="Semua">Semua</button>
+            <button class="filter" data-category="Seminar">Seminar</button>
+            <button class="filter" data-category="Workshop">Workshop</button>
+            <button class="filter" data-category="Kompetisi">Kompetisi</button>
+            <button class="filter" data-category="Organisasi">Organisasi</button>
+          </div>
+        </div>
+
+        <div class="event-grid" id="eventGrid"></div>
+        <div class="empty-state hidden" id="emptyState"><div>🔎</div><h3>Event belum ditemukan</h3><p>Coba kata kunci atau kategori lain.</p></div>
+      </section>
+
+      <section class="content hidden" id="myEventsView">
+        <div class="page-title"><div class="eyebrow muted">YOUR ACTIVITY</div><h1>Event Saya <span class="title-accent">✦</span></h1><p>Semua event yang sudah kamu daftarkan, tersimpan di sini.</p></div>
+        <div class="event-grid" id="registeredGrid"></div>
+        <div class="empty-state hidden" id="registeredEmpty"><div>🎟️</div><h3>Belum ada event terdaftar</h3><p>Jelajahi event menarik dan daftarkan dirimu.</p><button class="primary-btn" data-goto="discover">Cari event</button></div>
+      </section>
+
+      <section class="content hidden" id="manageView">
+        <div class="page-title"><div class="eyebrow muted">EVENT ORGANIZER</div><h1>Kelola <span class="title-accent">Event</span></h1><p>Buat event kampus dan bagikan kesempatan kepada mahasiswa lainnya.</p></div>
+        <div class="manage-layout">
+          <form class="form-card" id="eventForm">
+            <div class="form-head"><div class="form-icon">✦</div><div><h2>Buat event baru</h2><p>Isi detail event yang ingin kamu publikasikan.</p></div></div>
+            <label>Nama event <input required name="title" maxlength="70" placeholder="Contoh: Creative Design Workshop" /></label>
+            <div class="form-row"><label>Kategori<select name="category" required><option value="Seminar">Seminar</option><option value="Workshop">Workshop</option><option value="Kompetisi">Kompetisi</option><option value="Organisasi">Organisasi</option></select></label>
+            <label>Penyelenggara<input required name="organizer" placeholder="Nama organisasi / UKM" /></label></div>
+            <div class="form-row"><label>Tanggal<input required name="date" type="date" /></label><label>Waktu<input required name="time" type="time" /></label></div>
+            <div class="form-row"><label>Lokasi<input required name="location" placeholder="Contoh: Ruang 501, Kampus" /></label><label>Kuota peserta<input required name="capacity" type="number" min="1" max="1000" value="50" /></label></div>
+            <label>Deskripsi<textarea required name="description" rows="4" placeholder="Jelaskan event, manfaat, dan siapa yang bisa ikut..."></textarea></label>
+            <label>Biaya pendaftaran<select name="fee"><option value="Gratis">Gratis</option><option value="Berbayar">Berbayar</option></select></label>
+            <button class="primary-btn full" type="submit">Publikasikan event <span>↗</span></button>
+            <p class="form-note">Event akan langsung muncul di halaman Jelajahi Event pada browser ini.</p>
+          </form>
+          <div class="manage-info"><div class="info-illustration">📣</div><h3>Bring people<br>together.</h3><p>Promosikan kegiatan organisasi, seminar, workshop, dan kompetisi agar lebih mudah ditemukan mahasiswa.</p><div class="info-stat"><span>✦</span><div><b>Simple event management</b><small>Kelola event dalam satu tempat.</small></div></div><div class="info-stat"><span>◎</span><div><b>Student community</b><small>Bangun komunitas yang aktif.</small></div></div></div>
+        </div>
+      </section>
+
+      <footer><span>© 2026 CampusEvent</span><span>Made for campus communities <b>✦</b></span></footer>
+    </main>
+  </div>
+
+  <div class="modal-backdrop hidden" id="modalBackdrop">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" id="modalClose" aria-label="Tutup">×</button>
+      <div class="modal-art" id="modalArt"><span>✦ CAMPUS EVENT</span></div>
+      <div class="modal-body"><div class="event-meta"><span class="category-pill" id="modalCategory"></span><span id="modalFee"></span></div><h2 id="modalTitle"></h2><p id="modalDescription"></p><div class="detail-list"><div>▦ <span id="modalDate"></span></div><div>◷ <span id="modalTime"></span></div><div>⌖ <span id="modalLocation"></span></div><div>♧ <span id="modalOrganizer"></span></div><div>♙ <span id="modalCapacity"></span></div></div><button class="primary-btn full" id="registerBtn">Daftar event <span>↗</span></button><p class="modal-note">Pendaftaran demo disimpan di browser kamu.</p></div>
+    </div>
+  </div>
+  <div class="toast" id="toast"></div>
+  <script src="script.js"></script>
+</body>
+</html>
